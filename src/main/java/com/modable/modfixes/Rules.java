@@ -84,7 +84,7 @@ public final class Rules {
       for (int i = 0; i < p.getInventory().size(); i++) {
          if (!p.getInventory().getStack(i).isOf(Items.DRAGON_EGG)) continue;
          ModState.eggOwner = p.getUuidAsString();
-         p.getServerWorld().getServer().getPlayerManager().broadcast(
+         p.getEntityWorld().getServer().getPlayerManager().broadcast(
                Text.literal(p.getName().getString() + " picked up the dragon egg and may now craft one full netherite armor set."), false);
          ModState.save();
          return;
@@ -147,7 +147,7 @@ public final class Rules {
       inPressure = true;
       try {
          victim.timeUntilRegen = 0;
-         victim.damage(a.getServerWorld(), a.getDamageSources().indirectMagic(a, a), 1F);
+         victim.damage(a.getEntityWorld(), a.getDamageSources().indirectMagic(a, a), 1F);
       } finally {
          victim.timeUntilRegen = regen;
          ((LivingEntityAccessor) victim).modfixes$setLastDamageTaken(last);
