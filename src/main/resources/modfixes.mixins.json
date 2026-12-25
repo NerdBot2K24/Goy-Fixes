@@ -10,6 +10,7 @@
     "EnderPearlMixin",
     "ExplosiveBlockMixin",
     "FallDamageMixin",
+    "ForgingMixin",
     "LivingEntityAccessor",
     "PlayerNameMixin",
     "ScreenHandlerMixin",
