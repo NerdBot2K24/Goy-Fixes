@@ -29,7 +29,7 @@ public final class DimensionLock {
 
    public static void tick(ServerPlayerEntity p) {
       if (p.isSpectator() || !p.isAlive()) return;
-      ServerWorld world = p.getServerWorld();
+      ServerWorld world = p.getEntityWorld();
       RegistryKey<World> key = world.getRegistryKey();
       if (key == World.OVERWORLD) {
          Block at = world.getBlockState(p.getBlockPos()).getBlock();
