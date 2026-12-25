@@ -60,7 +60,7 @@ public final class AbilityHandler {
    }
 
    private static void flash(ServerPlayerEntity p, int millis) {
-      for (ServerPlayerEntity o : PlayerLookup.all(p.getServerWorld().getServer())) {
+      for (ServerPlayerEntity o : PlayerLookup.all(p.getEntityWorld().getServer())) {
          ServerPlayNetworking.send(o, new Payloads.ChargePayload(p.getId(), millis));
       }
    }
@@ -86,7 +86,7 @@ public final class AbilityHandler {
       // damage before armor at the center: 4 -> 16 (Tier 4: 5 -> 18)
       float damage = d.tier >= 4 ? 5 + 13 * f : 4 + 12 * f;
       double radius = 3 + 3 * f + (d.tier >= 4 ? 1 : 0);
-      ServerWorld sw = p.getServerWorld();
+      ServerWorld sw = p.getEntityWorld();
       DamageSource source = new DamageSource(sw.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getOrThrow(Blasts.TYPE), null, p);
       for (LivingEntity e : living(p, p.getBoundingBox().expand(radius))) {
          double dist = e.getEntityPos().distanceTo(p.getEntityPos());
@@ -216,8 +216,8 @@ public final class AbilityHandler {
       Vec3d look = p.getRotationVector().normalize();
       ServerPlayerEntity target = null;
       double best = 8;
-      for (ServerPlayerEntity o : PlayerLookup.all(p.getServerWorld().getServer())) {
-         if (o == p || !o.isAlive() || o.isSpectator() || o.getServerWorld() != p.getServerWorld()) continue;
+      for (ServerPlayerEntity o : PlayerLookup.all(p.getEntityWorld().getServer())) {
+         if (o == p || !o.isAlive() || o.isSpectator() || o.getEntityWorld() != p.getEntityWorld()) continue;
          Vec3d rel = o.getEntityPos().add(0, 1, 0).subtract(p.getEyePos());
          if (rel.length() <= best && rel.normalize().dotProduct(look) >= 0.75 && p.canSee(o)) { target = o; best = rel.length(); }
       }
@@ -239,9 +239,9 @@ public final class AbilityHandler {
       if (d.killStreak < 15) { bar(p, "Wither Crit unlocks at kill streak 15"); return; }
       if (!ready(p, d.cdWither, now, "Wither Crit")) return;
       if (d.witherTarget == null || now - d.witherTargetAt > 10000) { bar(p, "Land a critical hit on a player first"); return; }
-      ServerPlayerEntity target = p.getServerWorld().getServer().getPlayerManager().getPlayer(UUID.fromString(d.witherTarget));
+      ServerPlayerEntity target = p.getEntityWorld().getServer().getPlayerManager().getPlayer(UUID.fromString(d.witherTarget));
       d.witherTarget = null;
-      if (target == null || target.getServerWorld() != p.getServerWorld() || target.squaredDistanceTo(p) > 400) {
+      if (target == null || target.getEntityWorld() != p.getEntityWorld() || target.squaredDistanceTo(p) > 400) {
          bar(p, "Critical target is out of range");
          return;
       }
@@ -252,12 +252,12 @@ public final class AbilityHandler {
 
    /** Ability damage: credits the attacker, so kills count. */
    private static boolean strike(ServerPlayerEntity p, LivingEntity e, float amount) {
-      return e.damage(p.getServerWorld(), p.getDamageSources().indirectMagic(null, p), amount);
+      return e.damage(p.getEntityWorld(), p.getDamageSources().indirectMagic(null, p), amount);
    }
 
    private static List<LivingEntity> living(ServerPlayerEntity p, Box box) {
       List<LivingEntity> out = new ArrayList<>();
-      for (Entity e : p.getServerWorld().getOtherEntities(p, box, x -> x instanceof LivingEntity && x.isAlive())) out.add((LivingEntity) e);
+      for (Entity e : p.getEntityWorld().getOtherEntities(p, box, x -> x instanceof LivingEntity && x.isAlive())) out.add((LivingEntity) e);
       return out;
    }
 
