@@ -95,7 +95,7 @@ public final class GameEvents {
    private static void ban(ServerPlayerEntity p, ModState.PlayerData d) {
       String reason = "Death streak 20. Another player can revive you with a Revive Beacon.";
       d.banned = true;
-      p.getServerWorld().getServer().getPlayerManager().getUserBanList()
+      p.getEntityWorld().getServer().getPlayerManager().getUserBanList()
             .add(new BannedPlayerEntry(p.getPlayerConfigEntry(), new Date(), "Mod Fixes", null, reason));
       ModState.save();
       p.networkHandler.disconnect(Text.literal("You are banned. " + reason));
@@ -103,7 +103,7 @@ public final class GameEvents {
 
    /** Moves a player to the surface at 0, 0 without any stored fall damage. */
    public static void toSpawn(ServerPlayerEntity p, ModState.PlayerData d) {
-      ServerWorld ow = p.getServerWorld().getServer().getWorld(World.OVERWORLD);
+      ServerWorld ow = p.getEntityWorld().getServer().getWorld(World.OVERWORLD);
       ow.getChunk(0, 0);
       int y = ow.getTopY(Heightmap.Type.MOTION_BLOCKING, 0, 0);
       if (y <= ow.getBottomY()) y = 100;
@@ -195,7 +195,7 @@ public final class GameEvents {
          reviver.sendMessage(Text.literal("That player can't be revived."));
          return;
       }
-      reviver.getServerWorld().getServer().getPlayerManager().getUserBanList().remove(new PlayerConfigEntry(id, td.name));
+      reviver.getEntityWorld().getServer().getPlayerManager().getUserBanList().remove(new PlayerConfigEntry(id, td.name));
       td.banned = false;
       td.deathStreak = 4;
       td.pendingRevive = true;
